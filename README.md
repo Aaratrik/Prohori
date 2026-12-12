@@ -14,7 +14,14 @@ npm run dev
 
 Open http://localhost:3000 (redirects to `/bn`; English is at `/en`).
 
-Other commands: `npm run build` (production build), `npm run lint`.
+Other commands: `npm run build` (production build), `npm run lint`, `npm run icons` (remake app icons).
+
+To try the installable, offline version, use a production build (the offline service worker is off in `npm run dev`):
+
+```
+npm run build
+npx next start -p 3001
+```
 
 ## Project layout
 

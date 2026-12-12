@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Noto_Sans_Bengali } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -7,6 +7,8 @@ import BottomNav from '@/components/BottomNav';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { I18nProvider } from '@/components/providers/I18nProvider';
+import OfflineBanner from '@/components/pwa/OfflineBanner';
+import ServiceWorker from '@/components/pwa/ServiceWorker';
 import { ToastProvider } from '@/components/providers/ToastProvider';
 import { SosProvider } from '@/components/sos/SosProvider';
 import TopBar from '@/components/TopBar';
@@ -18,6 +20,10 @@ const notoBengali = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+export const viewport: Viewport = {
+  themeColor: '#102C3A',
+};
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -39,6 +45,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
       type: 'website',
     },
     alternates: { languages: { bn: '/bn', en: '/en' } },
+    applicationName: 'PROHORI',
+    appleWebApp: { capable: true, title: 'প্রহরী', statusBarStyle: 'black-translucent' },
+    icons: { apple: '/icons/apple-touch-icon.png' },
   };
 }
 
@@ -55,11 +64,13 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
             <SosProvider>
               <TopBar lang={lang} bannerText={dict.official_disclaimer_banner} />
               <Header lang={lang} dict={dict} />
+              <OfflineBanner />
               <BottomNav lang={lang} dict={dict} />
               <main id="mainContent" style={{ flex: 1 }}>
                 {children}
               </main>
               <Footer lang={lang} dict={dict} />
+              <ServiceWorker />
             </SosProvider>
           </ToastProvider>
         </I18nProvider>

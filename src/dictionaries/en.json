@@ -293,5 +293,20 @@
   "status_DRAFT": "Draft",
   "alerts_filter_label": "Show",
   "all_notices": "All notices",
-  "nav_login": "Sign in"
+  "nav_login": "Sign in",
+  "offline_banner": "You are offline. Showing information saved on this device. Phone calls to 999 still work.",
+  "back_online": "You are back online.",
+  "offline_title": "You are offline",
+  "offline_desc": "This page was not saved on your device yet. The emergency numbers below work without internet: tap one to call.",
+  "offline_saved_pages": "Pages you can open offline",
+  "update_ready": "A new version of PROHORI is ready.",
+  "update_btn": "Refresh now",
+  "install_app": "Install the PROHORI app",
+  "install_ios_hint": "On iPhone: tap the Share button, then \"Add to Home Screen\".",
+  "install_done": "PROHORI is installed on this device.",
+  "report_waiting": "Waiting to send",
+  "report_waiting_note": "You were offline. This report is saved on your device and will be sent when you are back online.",
+  "report_saved_offline_toast": "You are offline. The report is saved and will be sent when you are back online.",
+  "sos_offline_note": "You are offline: Copy, SMS and Call 999 still work. WhatsApp needs internet, and your location may take longer.",
+  "offline_ready": "PROHORI is now saved for offline use."
 }

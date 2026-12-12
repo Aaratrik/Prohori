@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Old Android/Java/plain-JS version kept for reference only
     "_archive/**",
+    "public/sw.js",
+    "scripts/sw.template.js",
   ]),
 ]);
 

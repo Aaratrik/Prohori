@@ -1860,3 +1860,40 @@ body.high-contrast .alert-item-card.severity-high,
 body.high-contrast .alert-item-card.severity-medium,
 body.high-contrast .alert-item-card.severity-low { background: var(--surface); }
 body.high-contrast .toast-success { border-left-color: #5EEA9F; }
+
+/* ==========================================================================
+   Phase 2: offline banner, update bar
+   ========================================================================== */
+.offline-banner {
+  background: #FEF3C7;
+  color: #78350F;
+  border-bottom: 1px solid #F59E0B;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.update-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  font-size: 0.875rem;
+  max-width: calc(100% - 2rem);
+}
+@media (max-width: 991px) {
+  .update-bar { bottom: 5rem; } /* above the bottom nav */
+}
+body.high-contrast .offline-banner { background: #2A2000; color: #FFC94D; border-color: #FFC94D; }
+body.high-contrast .update-bar { background: #000; border: 2px solid #FFD54F; }

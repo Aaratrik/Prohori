@@ -30,7 +30,7 @@ export default function ReportForm({ onClose }: { onClose: () => void }) {
       district: String(f.get('district')),
       location: String(f.get('location')).trim(),
     });
-    toast(dict.report_submitted_toast, 'success');
+    toast(navigator.onLine ? dict.report_submitted_toast : dict.report_saved_offline_toast, navigator.onLine ? 'success' : 'info');
     onClose();
   };
 

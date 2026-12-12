@@ -7,6 +7,7 @@ import { useToast } from '@/components/providers/ToastProvider';
 import { formatNumber } from '@/lib/data';
 import { startSiren, stopSiren } from '@/lib/siren';
 import { store, useStore } from '@/lib/store';
+import { useOnline } from '@/lib/useOnline';
 
 const COUNTDOWN = 5;
 
@@ -28,6 +29,7 @@ export default function SosModal({ onClose }: { onClose: () => void }) {
   const toast = useToast();
   const { contacts } = useStore();
   const trusted = contacts.filter((c) => c.enabled);
+  const online = useOnline();
 
   const [seconds, setSeconds] = useState(COUNTDOWN);
   const [readyAt, setReadyAt] = useState<Date | null>(null);
@@ -166,6 +168,12 @@ export default function SosModal({ onClose }: { onClose: () => void }) {
               <a href="tel:999" className="btn btn-emergency btn-lg" style={{ width: '100%', justifyContent: 'center', marginBottom: '1rem' }}>
                 <i className="fa-solid fa-phone"></i> {dict.sos_call_999}
               </a>
+
+              {!online && (
+                <div className="offline-banner" style={{ borderRadius: 'var(--radius-md)', marginBottom: '1rem', border: '1px solid #F59E0B' }}>
+                  <i className="fa-solid fa-wifi"></i> {dict.sos_offline_note}
+                </div>
+              )}
 
               {/* Location: only after the user asks for it */}
               <div style={{ padding: '0.75rem', background: 'var(--surface-alt)', borderRadius: 'var(--radius-md)', fontSize: 13, marginBottom: '1rem' }}>

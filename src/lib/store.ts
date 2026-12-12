@@ -41,6 +41,8 @@ export interface Report {
   timestamp: string;
   moderated_by: string;
   reporter_id?: string;
+  /** Made while offline and not sent yet (sent when the connection returns). */
+  queued?: boolean;
 }
 
 export interface AuditLog {
@@ -221,9 +223,26 @@ export const store = {
         timestamp: new Date().toLocaleString(),
         moderated_by: '',
         reporter_id: s.user?.id ?? 'guest',
+        queued: !navigator.onLine,
       };
       return withLog({ ...s, reports: [report, ...s.reports] }, 'REPORT_SUBMIT', `Report submitted: ${r.title_en}`);
     });
+  },
+
+  /**
+   * Sends reports that were made offline. Until the backend exists (Phase 3) the
+   * browser is the only place they go, so "sending" just clears the waiting flag;
+   * Phase 3 replaces this with an upload to the server.
+   */
+  sendQueuedReports() {
+    if (!getSnapshot().reports.some((r) => r.queued)) return;
+    setState((s) =>
+      withLog(
+        { ...s, reports: s.reports.map((r) => (r.queued ? { ...r, queued: false } : r)) },
+        'REPORT_SYNC',
+        'Reports made offline were sent',
+      ),
+    );
   },
 
   /** Moves a report to a new status if the lifecycle allows it. Returns false otherwise. */

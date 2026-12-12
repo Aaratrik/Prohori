@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Dictionary } from '@/app/[lang]/dictionaries';
 import type { Locale } from '@/lib/types';
+import InstallButton from './pwa/InstallButton';
 
 const HOTLINES = [
   ['999', 'National Emergency'],
@@ -32,6 +33,9 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
             </p>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.06)', padding: '6px 12px', borderRadius: 'var(--radius-full)', fontSize: 12, color: 'var(--accent)' }}>
               <i className="fa-solid fa-shield-halved"></i> Open Civic Safety Initiative &bull; Bangladesh
+            </div>
+            <div style={{ marginTop: '1rem' }}>
+              <InstallButton />
             </div>
           </div>
 
