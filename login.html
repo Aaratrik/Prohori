@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>PROHORI (প্রহরী) — প্রবেশ ও অ্যাকাউন্ট | Bangladesh Public Safety Website</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2365D6C0'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/prohori.css">
+</head>
+<body class="lang-bn">
+
+  <!-- TOP BANNER -->
+  <aside class="official-top-bar" aria-label="Official platform announcement">
+    <div class="official-top-bar-badge">
+      <span class="bd-flag" aria-hidden="true"></span>
+      <span>একটি ওয়েবসাইট। একটি নিরাপত্তা প্ল্যাটফর্ম। — Bangladesh Public Safety Website</span>
+    </div>
+    <div class="top-bar-actions">
+      <a href="tel:999" class="quick-call-pill">
+        <i class="fa-solid fa-phone"></i> 999 (24/7 Helpline)
+      </a>
+      <a href="index.html" class="btn btn-sm btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.3);">
+        <i class="fa-solid fa-house"></i> মূলপাতা / Home
+      </a>
+    </div>
+  </aside>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo-link">
+        <div class="brand-icon-shield" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">
+            <span class="en-title">PROHORI</span>
+            <span class="bn-title">প্রহরী</span>
+          </span>
+          <span class="brand-tagline">একটি ওয়েবসাইট। একটি নিরাপত্তা প্ল্যাটফর্ম।</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation">
+        <a href="index.html#home" class="nav-link">মূলপাতা</a>
+        <a href="index.html#emergency" class="nav-link">জরুরি সেন্টার</a>
+        <a href="index.html#map" class="nav-link">মানচিত্র</a>
+        <a href="index.html#services" class="nav-link">সেবাসমূহ</a>
+        <a href="index.html#alerts" class="nav-link">সতর্কবার্তা</a>
+        <a href="index.html#guides" class="nav-link">নির্দেশিকা</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AUTH MAIN CONTENT -->
+  <main class="container" style="padding: 4rem 1rem; min-height: 70vh; display: flex; justify-content: center; align-items: center;">
+    <div class="card" style="max-width: 480px; width: 100%; padding: 2.5rem; box-shadow: var(--shadow-xl); border: 1px solid var(--border);">
+      
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--surface-alt); color: var(--secondary); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 1rem;">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">স্বাগতম / Welcome Back</h1>
+          <p style="font-size: 0.875rem; color: var(--text-muted);">প্রহরী ওয়েবসাইটে প্রবেশ করুন আপনার নিরাপত্তা সেটিংস দেখতে</p>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">ইমেইল ঠিকানা / Email Address</label>
+          <div style="position: relative;">
+            <i class="fa-solid fa-envelope" style="position: absolute; left: 14px; top: 14px; color: var(--text-light);"></i>
+            <input type="email" id="loginEmail" class="form-control" style="width:100%; padding-left: 40px;" placeholder="name@example.com (or admin@prohori.gov.bd)">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">পাসওয়ার্ড / Password</label>
+          <div style="position: relative;">
+            <i class="fa-solid fa-lock" style="position: absolute; left: 14px; top: 14px; color: var(--text-light);"></i>
+            <input type="password" id="loginPassword" class="form-control" style="width:100%; padding-left: 40px;" placeholder="••••••••">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.875rem;" onclick="handleLogin()">
+          <i class="fa-solid fa-right-to-bracket"></i> সাইন ইন করুন / Sign In
+        </button>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <button class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;" onclick="toggleAuthMode()">
+            নতুন অ্যাকাউন্ট খুলুন / Create Account
+          </button>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 0.875rem; background: var(--surface-alt); border-radius: var(--radius-md); font-size: 0.75rem; color: var(--text-muted); text-align: center;">
+          <i class="fa-solid fa-circle-info"></i> কোনো পাসওয়ার্ড রেজিস্ট্রেশন ছাড়াই সরাসরি ভিজিটর হিসেবেও প্রহরী ওয়েবসাইট ব্যবহার করতে পারবেন।
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" class="hidden" style="display: none;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--surface-alt); color: var(--accent-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 1rem;">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">অ্যাকাউন্ট তৈরি করুন</h1>
+          <p style="font-size: 0.875rem; color: var(--text-muted);">প্রহরী নিরাপত্তা ওয়েবসাইটে যুক্ত হন</p>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">পূর্ণ নাম / Full Name</label>
+          <div style="position: relative;">
+            <i class="fa-solid fa-user" style="position: absolute; left: 14px; top: 14px; color: var(--text-light);"></i>
+            <input type="text" id="registerName" class="form-control" style="width:100%; padding-left: 40px;" placeholder="আপনার নাম লিখুন">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">ইমেইল ঠিকানা / Email Address</label>
+          <div style="position: relative;">
+            <i class="fa-solid fa-envelope" style="position: absolute; left: 14px; top: 14px; color: var(--text-light);"></i>
+            <input type="email" id="registerEmail" class="form-control" style="width:100%; padding-left: 40px;" placeholder="name@example.com">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-size: 0.8125rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">পাসওয়ার্ড / Password</label>
+          <div style="position: relative;">
+            <i class="fa-solid fa-lock" style="position: absolute; left: 14px; top: 14px; color: var(--text-light);"></i>
+            <input type="password" id="registerPassword" class="form-control" style="width:100%; padding-left: 40px;" placeholder="কমপক্ষে ৬ অক্ষর">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.875rem;" onclick="handleRegister()">
+          <i class="fa-solid fa-check"></i> নিবন্ধন সম্পন্ন করুন / Register
+        </button>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <button class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;" onclick="toggleAuthMode()">
+            আগের অ্যাকাউন্ট আছে? লগইন করুন
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 PROHORI (প্রহরী). সর্বস্বত্ব সংরক্ষিত। একটি উন্মুক্ত জননিরাপত্তা ওয়েবসাইট।</p>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="index.html#home" style="color:var(--text-light);text-decoration:none;">ওয়েবসাইট মূলপাতা</a>
+        <a href="index.html#about" style="color:var(--text-light);text-decoration:none;">পরিচিতি ও উৎস</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>
