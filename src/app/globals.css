@@ -32,11 +32,11 @@
   --emergency: #C62828;
   --emergency-light: #FDE8E8;
   --emergency-hover: #991B1B;
-  --warning: #D97706;
+  --warning: #B45309;
   --warning-light: #FEF3C7;
-  --success: #059669;
+  --success: #047857;
   --success-light: #D1FAE5;
-  --info: #0284C7;
+  --info: #0369A1;
   --info-light: #E0F2FE;
   
   --bg: #F5F8FA;
@@ -46,7 +46,7 @@
   --border-light: #EAF0F6;
   --text: #172B36;
   --text-muted: #566E7F;
-  --text-light: #89A0B2;
+  --text-light: #5F7688;
   
   --shadow-sm: 0 1px 3px rgba(16, 44, 58, 0.06), 0 1px 2px rgba(16, 44, 58, 0.04);
   --shadow-md: 0 4px 6px -1px rgba(16, 44, 58, 0.08), 0 2px 4px -1px rgba(16, 44, 58, 0.04);
@@ -1646,3 +1646,217 @@ body.high-contrast .site-header {
     content: 'SOS';
   }
 }
+
+/* ==========================================================================
+   Additions for the Next.js version (Phase 1b)
+   ========================================================================== */
+/* Helper colours the legacy markup used but never defined */
+.text-danger { color: var(--emergency) !important; }
+.text-primary { color: var(--primary) !important; }
+.text-secondary { color: var(--secondary) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+button.btn-emergency-nav { border: none; cursor: pointer; font: inherit; }
+button.sos-shield-interactive { border: none; font: inherit; }
+
+.sos-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Page sections */
+.page-section { padding: 3rem 0; }
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: end;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.filter-panel .form-group { margin: 0; }
+.list-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.list-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+.list-card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
+.chip-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+/* Admin tabs */
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.admin-tab-btn.active {
+  background: var(--secondary);
+  color: #fff;
+  border-color: var(--secondary);
+}
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.data-table th {
+  padding: 10px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.data-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.stat-card-label { font-size: 0.8125rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.stat-card-value { font-size: 2rem; font-weight: 900; margin-top: 0.25rem; }
+
+/* Map markers */
+.prohori-custom-marker { background: transparent; border: none; }
+.leaflet-container { font: inherit; width: 100%; height: 100%; }
+.map-list-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+}
+.map-list-item:hover { background: var(--surface-alt); }
+
+/* Auth */
+.auth-card { max-width: 440px; margin: 0 auto; }
+
+@media (max-width: 600px) {
+  .sos-actions-grid { grid-template-columns: 1fr; }
+  .form-row-2 { grid-template-columns: 1fr !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Phones: list above, map below with its own height */
+@media (max-width: 991px) {
+  .map-layout-container {
+    grid-template-rows: minmax(0, 200px) minmax(0, 1fr);
+  }
+  .map-layout-container.sidebar-hidden {
+    grid-template-rows: 0 1fr;
+  }
+}
+
+/* ==========================================================================
+   High contrast mode, fixed. The legacy theme made text white but kept the
+   pale tint boxes and the dark navy/teal text colours, so some text could not
+   be read. Here everything is light text on black, with yellow for actions.
+   ========================================================================== */
+body.high-contrast {
+  --primary: #FFFFFF;
+  --secondary: #FFD54F;
+  --accent: #00FFFF;
+  --accent-dark: #00FFFF;
+  --emergency: #FF6B6B;
+  --emergency-hover: #FF8A8A;
+  --emergency-light: #2A0A0A;
+  --warning: #FFC94D;
+  --warning-light: #2A2000;
+  --success: #5EEA9F;
+  --success-light: #052A1A;
+  --info: #7DD3FC;
+  --info-light: #05202E;
+  --text-light: #BBBBBB;
+  --border-light: #333333;
+  --border-focus: #FFD54F;
+}
+body.high-contrast a:not(.btn):not(.nav-link):not(.drawer-nav-link):not(.bottom-nav-item):not(.brand-logo-link):not(.quick-call-pill):not(.service-call-action) { text-decoration: underline; }
+body.high-contrast .btn-primary,
+body.high-contrast .btn-primary:hover {
+  background: #FFD54F;
+  color: #000;
+  border: 2px solid #FFD54F;
+}
+body.high-contrast .btn-secondary,
+body.high-contrast .btn-secondary:hover,
+body.high-contrast .admin-tab-btn.active {
+  background: #000;
+  color: #FFD54F;
+  border: 2px solid #FFD54F;
+}
+body.high-contrast .btn-accent,
+body.high-contrast .btn-accent:hover {
+  background: #00FFFF;
+  color: #000;
+}
+body.high-contrast .btn-emergency,
+body.high-contrast .btn-emergency:hover,
+body.high-contrast .btn-emergency-nav,
+body.high-contrast .btn-emergency-nav:hover {
+  background: #B71C1C;
+  color: #fff !important;
+  border: 2px solid #FF6B6B;
+}
+body.high-contrast .btn-outline {
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+}
+body.high-contrast .badge { border-color: currentColor; }
+body.high-contrast .card,
+body.high-contrast .map-card-wrapper { border: 1px solid #666; }
+body.high-contrast :focus-visible { outline: 3px solid #FFD54F; outline-offset: 2px; }
+/* Leaflet pop-ups stay white (map tiles are light), so keep their text dark */
+body.high-contrast .leaflet-popup-content-wrapper,
+body.high-contrast .leaflet-popup-tip { background: #fff; color: #000; }
+/* Parts that use the main colours as a background: keep them dark in high contrast */
+body.high-contrast .official-top-bar,
+body.high-contrast .site-footer,
+body.high-contrast .toast,
+body.high-contrast .brand-icon-shield,
+body.high-contrast .guide-thumb-banner {
+  background: #000;
+  color: #fff;
+  border-color: #666;
+}
+body.high-contrast .official-top-bar { border-bottom: 1px solid #666; }
+body.high-contrast .site-footer { border-top: 2px solid #666; }
+body.high-contrast .site-footer * { color: #fff !important; }
+body.high-contrast .brand-icon-shield { border: 2px solid #FFD54F; color: #FFD54F; }
+body.high-contrast .guide-thumb-banner { color: #FFD54F; border-bottom: 1px solid #666; }
+body.high-contrast .quick-call-pill { background: #B71C1C; color: #fff; }
+body.high-contrast .lang-toggle-btn span.active { background: #FFD54F; color: #000; }
+body.high-contrast .map-filter-btn:hover,
+body.high-contrast .map-filter-btn.active,
+body.high-contrast .service-call-action:hover,
+body.high-contrast .floating-panel-toggle:hover {
+  background: #FFD54F;
+  color: #000;
+  border-color: #FFD54F;
+}
+body.high-contrast .map-filter-btn.active i { color: #000 !important; }
+body.high-contrast .alert-item-card.severity-high,
+body.high-contrast .alert-item-card.severity-medium,
+body.high-contrast .alert-item-card.severity-low { background: var(--surface); }
+body.high-contrast .toast-success { border-left-color: #5EEA9F; }

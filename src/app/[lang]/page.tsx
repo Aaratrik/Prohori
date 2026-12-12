@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import AlertCard from '@/components/AlertCard';
+import AlertsBoard from '@/components/alerts/AlertsBoard';
 import GuideCard from '@/components/GuideCard';
 import HelplineCard from '@/components/HelplineCard';
+import MapExplorer from '@/components/map/MapExplorer';
+import SosButton from '@/components/sos/SosButton';
 import { data } from '@/lib/data';
 import { getDictionary, hasLocale } from './dictionaries';
 
@@ -58,13 +60,13 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
             </div>
           </div>
 
-          {/* SOS quick card. The full SOS flow moves over in the next step. */}
+          {/* SOS quick card */}
           <div>
             <div className="hero-sos-card">
-              <Link href={`${base}/emergency`} className="sos-shield-interactive" aria-label="Emergency assistance SOS">
+              <SosButton className="sos-shield-interactive" label="Emergency assistance SOS">
                 <span className="sos-shield-title">SOS</span>
                 <span className="sos-shield-sub">{dict.sos_button_sub}</span>
-              </Link>
+              </SosButton>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#fff', marginBottom: '0.4rem' }}>
                 {dict.sos_card_title}
               </h3>
@@ -96,7 +98,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      {/* MAP TEASER — the interactive map moves over in a later step */}
+      {/* MAP */}
       <section className="map-view-section">
         <div className="container">
           <div className="section-header" style={headerRow}>
@@ -109,6 +111,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
               <span>{dict.view_full_directory}</span> <i className="fa-solid fa-arrow-right"></i>
             </Link>
           </div>
+          <MapExplorer />
         </div>
       </section>
 
@@ -122,18 +125,10 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
               <p className="section-desc">{dict.alerts_section_desc}</p>
             </div>
             <Link href={`${base}/alerts`} className="btn btn-outline">
-              All Notices <i className="fa-solid fa-arrow-right"></i>
+              {dict.all_notices} <i className="fa-solid fa-arrow-right"></i>
             </Link>
           </div>
-          <div className="alerts-list-wrap">
-            {data.alerts.length === 0 ? (
-              <div className="card" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '2rem' }}>
-                {dict.no_active_alerts}
-              </div>
-            ) : (
-              data.alerts.map((a) => <AlertCard key={a.id} alert={a} lang={lang} dict={dict} />)
-            )}
-          </div>
+          <AlertsBoard limit={3} />
         </div>
       </section>
 

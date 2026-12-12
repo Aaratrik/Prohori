@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import NavLink from './NavLink';
+import SosButton from './sos/SosButton';
 
 export interface MenuItem {
   href: string;
@@ -14,11 +14,9 @@ export interface MenuItem {
 export default function MobileMenu({
   items,
   sosLabel,
-  sosHref,
 }: {
   items: MenuItem[];
   sosLabel: string;
-  sosHref: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -68,14 +66,13 @@ export default function MobileMenu({
             ))}
           </ul>
           <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid var(--border)' }}>
-            <Link
-              href={sosHref}
+            <SosButton
               className="btn btn-emergency btn-sm"
               style={{ width: '100%', justifyContent: 'center' }}
-              onClick={close}
+              onOpen={close}
             >
               <i className="fa-solid fa-triangle-exclamation"></i> <span>{sosLabel}</span>
-            </Link>
+            </SosButton>
           </div>
         </div>
       </div>

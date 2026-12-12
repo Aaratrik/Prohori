@@ -28,8 +28,3 @@ export const DESKTOP_NAV: NavKey[] = [
   'nav_reports',
   'nav_planner',
 ];
-
-/** Sections not moved over yet. They show a "coming soon" page. */
-export const PENDING_SECTIONS = NAV_ITEMS.map((i) => i.path.slice(1)).filter(
-  (p) => p !== '' && p !== 'emergency',
-);

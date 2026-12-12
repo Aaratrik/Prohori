@@ -4,10 +4,10 @@ import { DESKTOP_NAV, NAV_ITEMS } from '@/lib/nav';
 import type { Locale } from '@/lib/types';
 import MobileMenu from './MobileMenu';
 import NavLink from './NavLink';
+import SosButton from './sos/SosButton';
 
 export default function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const base = `/${lang}`;
-  const emergencyHref = `${base}/emergency`;
 
   return (
     <header className="site-header">
@@ -38,18 +38,16 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dictionary 
         </nav>
 
         <div className="header-actions">
-          {/* The SOS flow (countdown, location, siren) moves over in the next step; for now it opens the Emergency Center. */}
-          <Link href={emergencyHref} className="btn-emergency-nav" aria-label="Emergency Help SOS">
+          <SosButton className="btn-emergency-nav">
             <i className="fa-solid fa-triangle-exclamation"></i>
             <span>{dict.sos_button_label}</span>
-          </Link>
+          </SosButton>
           <Link href={`${base}/dashboard`} className="btn-icon-tool" title="Personal Dashboard" aria-label="User Dashboard">
             <i className="fa-solid fa-user-shield"></i>
           </Link>
           <MobileMenu
             items={NAV_ITEMS.map((i) => ({ href: base + i.path, icon: i.icon, label: dict[i.key] }))}
             sosLabel={dict.sos_button_label}
-            sosHref={emergencyHref}
           />
         </div>
       </div>

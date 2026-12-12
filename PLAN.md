@@ -12,7 +12,7 @@ the Java engine and the loose HTML pages.
 | Language switching | Next.js built-in: `/bn/...` and `/en/...` routes, JSON dictionaries (`src/dictionaries/`) |
 | Styling | Legacy `prohori.css` as `src/app/globals.css` (split into components later) |
 | Icons / fonts | Font Awesome 6 (npm, self-hosted) · Inter + Noto Sans Bengali via `next/font` (self-hosted) |
-| Map | react-leaflet (Phase 1b) |
+| Map | react-leaflet + OpenStreetMap tiles |
 | Offline / install | Serwist (Phase 2) |
 | Backend | Supabase: auth, Postgres, row-level security, storage (Phase 3) |
 | Hosting | Vercel (Phase 4) |
@@ -38,18 +38,19 @@ the Java engine and the loose HTML pages.
 - [x] Layout: official top bar (999, high contrast, large text, বাংলা/English), header, mobile menu, bottom nav, footer
 - [x] Home: hero, national helplines, alerts, safety guides
 - [x] Emergency Center with tap-to-call cards
-- [x] "Coming soon" pages for the other sections, 404 for unknown addresses
+- [x] 404 for unknown addresses
 - [x] Fixes over the legacy site: phone layout overflow, unreadable outline buttons and language toggle,
       accessibility settings now remembered
 
-### 1b. Remaining sections (next)
-- [ ] **SOS flow** — 5-second cancel countdown, GPS with consent, SMS / WhatsApp / copy message, siren (`legacy-spa/js/sos.js`)
-- [ ] **Map** + Find Services — react-leaflet, filters, division picker, "locate me" (`legacy-spa/js/map.js`)
-- [ ] Alerts page, Safety Guides page with full step-by-step guide view
-- [ ] Preparedness Planner (checklist), Blood Directory, Missing Persons, About
-- [ ] Incident reporting form (stored locally until Phase 3)
-- [ ] Login / Register screen, Personal Dashboard (trusted contacts), Admin panel (`legacy-spa/js/db.js`, `admin.js`)
-- [ ] Fix legacy high-contrast theme readability (light text on light boxes)
+### 1b. Remaining sections — done
+- [x] **SOS flow**: 5-second cancel countdown, location only when the user taps "Attach my location", editable message, copy / WhatsApp / SMS to trusted contacts, Call 999, siren
+- [x] **Map** (react-leaflet, OpenStreetMap tiles; the legacy CARTO tiles now need an API key) and **Find Services** (category, division, district, search; "Show on map" opens the map on that place)
+- [x] Alerts page with severity filter; Safety Guides list and step-by-step guide pages
+- [x] Preparedness Planner (ticks saved, progress, print), Blood Directory, Missing Persons, About & Sources
+- [x] Incident reporting: report form, "Your reports" with status, public list shows only moderator-approved reports
+- [x] Preview sign-in (email only, no password, kept in this browser), Personal Dashboard (trusted contacts, SOS history, export / delete my data), Admin panel (stats, moderation in lifecycle order, publish / remove alerts, services table, activity log)
+- [x] High-contrast theme fixed; faint grey and badge colours darkened so every page passes WCAG AA contrast in both modes
+- Note: until Phase 3, all personal data (account, contacts, reports, checklist) lives only in the user's browser (`src/lib/store.ts`), and the admin check is browser-side only.
 
 ## Phase 2 — Installable + offline (PWA)
 - [ ] Web app manifest + প্রহরী icons ("Add to Home Screen")

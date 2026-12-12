@@ -17,7 +17,7 @@ export default function GuideCard({ guide: g, lang, dict }: { guide: Guide; lang
           <h3 className="guide-title">{pick(g, 'title', lang)}</h3>
           <p className="guide-summary">{pick(g, 'summary', lang)}</p>
         </div>
-        <Link href={`/${lang}/guides`} className="btn btn-outline btn-sm">
+        <Link href={`/${lang}/guides/${g.id}`} className="btn btn-outline btn-sm">
           {dict.read_guide} <i className="fa-solid fa-arrow-right"></i>
         </Link>
       </div>

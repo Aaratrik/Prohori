@@ -6,6 +6,8 @@ const ICONS: Record<string, string> = {
   cyclone: 'fa-tornado',
   flood: 'fa-water',
   lightning: 'fa-bolt',
+  earthquake: 'fa-house-crack',
+  fire: 'fa-fire',
 };
 
 export default function AlertCard({ alert: a, lang, dict }: { alert: HazardAlert; lang: Locale; dict: Dictionary }) {

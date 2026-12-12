@@ -6,6 +6,9 @@ import '../globals.css';
 import BottomNav from '@/components/BottomNav';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { I18nProvider } from '@/components/providers/I18nProvider';
+import { ToastProvider } from '@/components/providers/ToastProvider';
+import { SosProvider } from '@/components/sos/SosProvider';
 import TopBar from '@/components/TopBar';
 import { getDictionary, hasLocale, locales } from './dictionaries';
 
@@ -47,13 +50,19 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   return (
     <html lang={lang} className={`${inter.variable} ${notoBengali.variable}`}>
       <body className={lang === 'bn' ? 'lang-bn' : 'lang-en'}>
-        <TopBar lang={lang} bannerText={dict.official_disclaimer_banner} />
-        <Header lang={lang} dict={dict} />
-        <BottomNav lang={lang} dict={dict} />
-        <main id="mainContent" style={{ flex: 1 }}>
-          {children}
-        </main>
-        <Footer lang={lang} dict={dict} />
+        <I18nProvider lang={lang} dict={dict}>
+          <ToastProvider>
+            <SosProvider>
+              <TopBar lang={lang} bannerText={dict.official_disclaimer_banner} />
+              <Header lang={lang} dict={dict} />
+              <BottomNav lang={lang} dict={dict} />
+              <main id="mainContent" style={{ flex: 1 }}>
+                {children}
+              </main>
+              <Footer lang={lang} dict={dict} />
+            </SosProvider>
+          </ToastProvider>
+        </I18nProvider>
       </body>
     </html>
   );
