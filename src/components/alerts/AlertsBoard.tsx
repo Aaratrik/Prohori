@@ -35,7 +35,7 @@ export default function AlertsBoard({ limit, showFilter = false }: { limit?: num
       <div className="alerts-list-wrap">
         {list.length === 0 ? (
           <div className="card empty-state">
-            <i className="fa-solid fa-circle-check" style={{ color: 'var(--success)' }}></i> {dict.no_active_alerts}
+            {dict.no_active_alerts}
           </div>
         ) : (
           list.map((a) => <AlertCard key={a.id} alert={a} lang={lang} dict={dict} />)

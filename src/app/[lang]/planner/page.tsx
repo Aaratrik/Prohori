@@ -9,7 +9,7 @@ export default async function PlannerPage({ params }: PageProps<'/[lang]/planner
   return (
     <section className="page-section">
       <div className="container">
-        <PageHeader sub={dict.planner_section_sub} title={dict.planner_section_title} desc={dict.planner_section_desc} />
+        <PageHeader title={dict.planner_section_title} desc={dict.planner_section_desc} />
         <Checklist />
       </div>
     </section>

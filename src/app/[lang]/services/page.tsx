@@ -9,7 +9,7 @@ export default async function ServicesPage({ params }: PageProps<'/[lang]/servic
   return (
     <section className="page-section">
       <div className="container">
-        <PageHeader sub={dict.verified_service_points} title={dict.nav_services} desc={dict.services_desc} />
+        <PageHeader title={dict.nav_services} desc={dict.services_desc} />
         <ServicesDirectory />
       </div>
     </section>

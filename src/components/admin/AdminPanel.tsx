@@ -31,10 +31,9 @@ export default function AdminPanel() {
   if (!user || (user.role !== 'Administrator' && user.role !== 'Moderator')) {
     return (
       <div className="card auth-card" style={{ textAlign: 'center' }}>
-        <i className="fa-solid fa-lock" style={{ fontSize: '2.5rem', color: 'var(--emergency)', marginBottom: '1rem' }}></i>
-        <p style={{ marginBottom: '1.25rem' }}>{dict.admin_only}</p>
+                <p style={{ marginBottom: '1.25rem' }}>{dict.admin_only}</p>
         <Link href={`/${lang}/login`} className="btn btn-primary">
-          <i className="fa-solid fa-right-to-bracket"></i> {dict.nav_signin}
+          {dict.nav_signin}
         </Link>
       </div>
     );
@@ -88,7 +87,7 @@ export default function AdminPanel() {
             className={`btn btn-outline btn-sm admin-tab-btn${tab === t.id ? ' active' : ''}`}
             onClick={() => setTab(t.id)}
           >
-            <i className={`fa-solid ${t.icon}`}></i> {dict[t.key]}
+            {dict[t.key]}
           </button>
         ))}
       </div>
@@ -207,8 +206,8 @@ export default function AdminPanel() {
                 <textarea id="aInstBn" name="inst_bn" className="form-control" rows={3} />
               </div>
             </div>
-            <button type="submit" className="btn btn-emergency">
-              <i className="fa-solid fa-bullhorn"></i> {dict.admin_publish_btn}
+            <button type="submit" className="btn btn-primary">
+              {dict.admin_publish_btn}
             </button>
           </form>
 

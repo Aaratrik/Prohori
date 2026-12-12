@@ -17,7 +17,8 @@ export default function NavLink({
   onClick?: () => void;
 }) {
   const pathname = usePathname();
-  const active = pathname === href || pathname === href + '/';
+  const isHome = /^\/(bn|en)$/.test(href);
+  const active = pathname === href || pathname === href + '/' || (!isHome && pathname.startsWith(href + '/'));
   return (
     <Link
       href={href}

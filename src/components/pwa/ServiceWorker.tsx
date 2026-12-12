@@ -53,7 +53,7 @@ export default function ServiceWorker() {
   return (
     <div className="update-bar no-print" role="status">
       <span>
-        <i className="fa-solid fa-rotate"></i> {dict.update_ready}
+        {dict.update_ready}
       </span>
       <button className="btn btn-accent btn-sm" onClick={() => waiting.postMessage('SKIP_WAITING')}>
         {dict.update_btn}

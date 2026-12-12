@@ -20,7 +20,6 @@ export default async function MapPage({ params }: PageProps<'/[lang]/map'>) {
     <section style={{ padding: '2.5rem 0' }}>
       <div className="container">
         <div className="section-header">
-          <span className="section-subtitle">{dict.map_section_sub}</span>
           <h1 className="section-title">{dict.map_section_title}</h1>
           <p className="section-desc">{dict.map_full_desc}</p>
         </div>

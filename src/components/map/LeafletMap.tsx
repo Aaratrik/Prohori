@@ -107,10 +107,9 @@ export default function LeafletMap({
                   {dict.verified_badge}
                 </span>
               )}
-              <h4 style={{ margin: '0 0 6px', color: '#102C3A', fontSize: 14, fontWeight: 700 }}>{pick(f, 'name', lang)}</h4>
+              <h4 style={{ margin: '0 0 6px', color: '#1F2117', fontSize: 14, fontWeight: 700 }}>{pick(f, 'name', lang)}</h4>
               <p style={{ margin: '0 0 8px', color: '#566E7F', fontSize: 12 }}>
-                <i className="fa-solid fa-location-dot" style={{ color: '#164E63', marginRight: 4 }}></i>
-                {pick(f, 'address', lang)}
+                                {pick(f, 'address', lang)}
               </p>
               <div style={{ display: 'flex', gap: 6, flexDirection: 'column' }}>
                 <a href={`tel:${f.phone}`} className="btn btn-primary btn-sm" style={{ color: '#fff', justifyContent: 'center' }}>
@@ -123,7 +122,7 @@ export default function LeafletMap({
                   className="btn btn-outline btn-sm"
                   style={{ justifyContent: 'center' }}
                 >
-                  <i className="fa-solid fa-diamond-turn-right"></i> {dict.directions}
+                  {dict.directions}
                 </a>
               </div>
             </div>

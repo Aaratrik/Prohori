@@ -28,7 +28,7 @@ export default function OfflineBanner() {
   if (online) return null;
   return (
     <div className="offline-banner no-print" role="status">
-      <i className="fa-solid fa-wifi"></i> {dict.offline_banner}
+      {dict.offline_banner}
     </div>
   );
 }

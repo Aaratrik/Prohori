@@ -45,11 +45,11 @@ export default function ReportCard({ report: r }: { report: Report }) {
     <article className="card" style={{ marginBottom: '1rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', marginBottom: 8 }}>
         <span className="badge badge-info">
-          <i className={`fa-solid ${CATEGORY_ICON[r.category] ?? 'fa-circle-info'}`}></i> {labels.category(r.category)}
+          {labels.category(r.category)}
         </span>
         {r.queued ? (
           <span className="badge badge-warning">
-            <i className="fa-solid fa-clock"></i> {dict.report_waiting}
+            {dict.report_waiting}
           </span>
         ) : (
           <span className={`badge ${STATUS_BADGE[r.status]}`}>{labels.status(r.status)}</span>
@@ -57,18 +57,18 @@ export default function ReportCard({ report: r }: { report: Report }) {
       </div>
       <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)', marginBottom: 4 }}>{pick(r, 'title', lang)}</h3>
       <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 8 }}>
-        <i className="fa-solid fa-location-dot"></i> {r.location}
+        {r.location}
         {r.district && <>, {labels.district(r.district)}</>} &nbsp;•&nbsp; {r.timestamp}
       </p>
       <p style={{ fontSize: 14, lineHeight: 1.6 }}>{pick(r, 'description', lang)}</p>
       {r.queued && (
         <p style={{ fontSize: 12, color: 'var(--warning)', marginTop: 8, fontWeight: 600 }}>
-          <i className="fa-solid fa-wifi"></i> {dict.report_waiting_note}
+          {dict.report_waiting_note}
         </p>
       )}
       {r.moderated_by && (r.status === 'VERIFIED_PUBLISHED' || r.status === 'RESOLVED') && (
         <p style={{ fontSize: 12, color: 'var(--success)', marginTop: 8, fontWeight: 600 }}>
-          <i className="fa-solid fa-circle-check"></i> {dict.verified_by}: {r.moderated_by}
+          {dict.verified_by}: {r.moderated_by}
         </p>
       )}
     </article>

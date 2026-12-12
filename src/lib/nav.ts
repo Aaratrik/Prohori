@@ -17,14 +17,5 @@ export const NAV_ITEMS = [
 
 export type NavKey = (typeof NAV_ITEMS)[number]['key'];
 
-/** Shown in the desktop header (the rest are in the mobile menu and footer). */
-export const DESKTOP_NAV: NavKey[] = [
-  'nav_home',
-  'nav_emergency',
-  'nav_map',
-  'nav_services',
-  'nav_alerts',
-  'nav_guides',
-  'nav_reports',
-  'nav_planner',
-];
+/** Shown in the desktop header (everything is in the Menu panel). */
+export const DESKTOP_NAV: NavKey[] = ['nav_emergency', 'nav_map', 'nav_services', 'nav_alerts', 'nav_guides'];

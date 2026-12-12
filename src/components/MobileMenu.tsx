@@ -6,18 +6,11 @@ import SosButton from './sos/SosButton';
 
 export interface MenuItem {
   href: string;
-  icon: string;
   label: string;
 }
 
-/** Hamburger button and the slide-out menu used on phones. */
-export default function MobileMenu({
-  items,
-  sosLabel,
-}: {
-  items: MenuItem[];
-  sosLabel: string;
-}) {
+/** "Menu" button and the panel listing every section. */
+export default function MobileMenu({ items, labels }: { items: MenuItem[]; labels: { menu: string; close: string; sos: string } }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -31,47 +24,37 @@ export default function MobileMenu({
 
   return (
     <>
-      <button
-        className="mobile-menu-btn"
-        aria-label="Open Navigation Menu"
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
-      >
-        <i className="fa-solid fa-bars"></i>
+      <button className="menu-btn" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <i className="fa-solid fa-bars" aria-hidden="true"></i>
+        <span className="menu-label">{labels.menu}</span>
       </button>
 
       <div
         className={open ? 'mobile-drawer open' : 'mobile-drawer'}
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile Navigation"
+        aria-label={labels.menu}
         onClick={(e) => e.target === e.currentTarget && close()}
       >
         <div className="mobile-drawer-content">
           <div className="drawer-header">
-            <div className="brand-title">
-              <span>PROHORI</span> <span className="bn-title">প্রহরী</span>
-            </div>
-            <button className="btn-icon-tool" aria-label="Close Menu" onClick={close}>
-              <i className="fa-solid fa-xmark"></i>
+            <strong>{labels.menu}</strong>
+            <button className="btn-icon-tool" aria-label={labels.close} onClick={close}>
+              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
           <ul className="drawer-nav-list">
             {items.map((item) => (
               <li key={item.href}>
                 <NavLink href={item.href} className="drawer-nav-link" onClick={close}>
-                  <i className={`fa-solid ${item.icon}`}></i> <span>{item.label}</span>
+                  {item.label}
                 </NavLink>
               </li>
             ))}
           </ul>
-          <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid var(--border)' }}>
-            <SosButton
-              className="btn btn-emergency btn-sm"
-              style={{ width: '100%', justifyContent: 'center' }}
-              onOpen={close}
-            >
-              <i className="fa-solid fa-triangle-exclamation"></i> <span>{sosLabel}</span>
+          <div style={{ marginTop: 'auto', paddingTop: '1.5rem' }}>
+            <SosButton className="btn btn-emergency" style={{ width: '100%' }} onOpen={close}>
+              {labels.sos}
             </SosButton>
           </div>
         </div>

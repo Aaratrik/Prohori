@@ -7,13 +7,6 @@ import { data, formatNumber, pick } from '@/lib/data';
 import type { FacilityType } from '@/lib/types';
 
 const TYPES: FacilityType[] = ['hospital', 'fire', 'police', 'shelter', 'blood'];
-const TYPE_ICON: Record<FacilityType, string> = {
-  hospital: 'fa-truck-medical',
-  fire: 'fa-fire-extinguisher',
-  police: 'fa-shield-halved',
-  shelter: 'fa-house-chimney-crack',
-  blood: 'fa-droplet',
-};
 
 /** Searchable list of verified service points. */
 export default function ServicesDirectory() {
@@ -103,13 +96,13 @@ export default function ServicesDirectory() {
             <div style={{ flex: '1 1 320px' }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
                 <span className="badge badge-info">
-                  <i className={`fa-solid ${TYPE_ICON[f.type]}`}></i> {dict[`type_${f.type}`]}
+                  {dict[`type_${f.type}`]}
                 </span>
                 {f.verified && <span className="badge badge-verified">{dict.verified_badge}</span>}
               </div>
               <h3>{pick(f, 'name', lang)}</h3>
               <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '4px 0' }}>
-                <i className="fa-solid fa-location-dot"></i> {pick(f, 'address', lang)} — {nameOf(data.districts, f.district)},{' '}
+                {pick(f, 'address', lang)} — {nameOf(data.districts, f.district)},{' '}
                 {nameOf(data.divisions, f.division)}
               </p>
               <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
@@ -121,7 +114,7 @@ export default function ServicesDirectory() {
                 <i className="fa-solid fa-phone"></i> {f.phone}
               </a>
               <Link href={`/${lang}/map?focus=${f.id}`} className="btn btn-outline btn-sm">
-                <i className="fa-solid fa-map-location-dot"></i> {dict.show_on_map}
+                {dict.show_on_map}
               </Link>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}`}
@@ -129,7 +122,7 @@ export default function ServicesDirectory() {
                 rel="noopener noreferrer"
                 className="btn btn-outline btn-sm"
               >
-                <i className="fa-solid fa-diamond-turn-right"></i> {dict.directions}
+                {dict.directions}
               </a>
             </div>
           </div>

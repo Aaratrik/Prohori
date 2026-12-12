@@ -1,16 +1,17 @@
 // Makes the app icons (PNG) from the PROHORI shield. Run: node scripts/make-icons.mjs
 import sharp from 'sharp';
 
-const SHIELD = 'M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z';
+// Same outline shield as the site logo (components/Header.tsx).
+const SHIELD = '<path d="M12 2.5 4.5 5.4v5.9c0 4.7 3.2 8.6 7.5 10.2 4.3-1.6 7.5-5.5 7.5-10.2V5.4L12 2.5Z" stroke-linejoin="round"/><path d="M12 7.5v9" stroke-linecap="round"/>';
 
-/** Navy square with the mint shield; `scale` is how much of the square the shield fills. */
+/** White square with the olive shield; `scale` is how much of the square the shield fills. */
 function svg(size, scale, rounded) {
   const s = (size * scale) / 24;
   const offset = (size - 24 * s) / 2;
   const r = rounded ? size * 0.22 : 0;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <rect width="${size}" height="${size}" rx="${r}" fill="#102C3A"/>
-  <g transform="translate(${offset} ${offset}) scale(${s})"><path d="${SHIELD}" fill="#65D6C0"/></g>
+  <rect width="${size}" height="${size}" rx="${r}" fill="#FFFFFF"/>
+  <g transform="translate(${offset} ${offset}) scale(${s})"><g fill="none" stroke="#556B2F" stroke-width="1.8">${SHIELD}</g></g>
 </svg>`);
 }
 

@@ -41,7 +41,7 @@ export default function InstallButton() {
   if (mode === 'installed') {
     return (
       <p style={{ fontSize: 13, opacity: 0.85 }}>
-        <i className="fa-solid fa-circle-check"></i> {dict.install_done}
+        {dict.install_done}
       </p>
     );
   }
@@ -55,14 +55,14 @@ export default function InstallButton() {
           setPrompt(null);
         }}
       >
-        <i className="fa-solid fa-mobile-screen-button"></i> {dict.install_app}
+        {dict.install_app}
       </button>
     );
   }
   if (mode === 'ios') {
     return (
       <p style={{ fontSize: 13, opacity: 0.85 }}>
-        <i className="fa-solid fa-mobile-screen-button"></i> {dict.install_ios_hint}
+        {dict.install_ios_hint}
       </p>
     );
   }

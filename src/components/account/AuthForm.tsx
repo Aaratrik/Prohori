@@ -27,7 +27,7 @@ export default function AuthForm() {
         {mode === 'signin' ? dict.auth_signin_title : dict.auth_register_title}
       </h1>
       <div style={{ padding: '0.75rem', background: 'var(--surface-alt)', borderRadius: 'var(--radius-md)', fontSize: 13, marginBottom: '1.25rem' }}>
-        <i className="fa-solid fa-circle-info"></i> {dict.auth_demo_note}
+        {dict.auth_demo_note}
       </div>
       <form onSubmit={submit} key={mode}>
         {mode === 'register' && (

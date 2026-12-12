@@ -9,7 +9,7 @@ export default async function AlertsPage({ params }: PageProps<'/[lang]/alerts'>
   return (
     <section className="page-section alerts-section">
       <div className="container">
-        <PageHeader sub={dict.alerts_section_sub} title={dict.alerts_section_title} desc={dict.alerts_section_desc} />
+        <PageHeader title={dict.alerts_section_title} desc={dict.alerts_section_desc} />
         <AlertsBoard showFilter />
       </div>
     </section>

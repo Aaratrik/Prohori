@@ -10,7 +10,7 @@ export default async function GuidesPage({ params }: PageProps<'/[lang]/guides'>
   return (
     <section className="page-section">
       <div className="container">
-        <PageHeader sub={dict.guides_section_sub} title={dict.guides_section_title} desc={dict.guides_section_desc} />
+        <PageHeader title={dict.guides_section_title} desc={dict.guides_section_desc} />
         <div className="guides-grid">
           {data.guides.map((g) => (
             <GuideCard key={g.id} guide={g} lang={lang} dict={dict} />

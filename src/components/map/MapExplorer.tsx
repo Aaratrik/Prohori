@@ -123,13 +123,13 @@ export default function MapExplorer({ height = 580, focusId = null }: { height?:
             ))}
           </select>
           <button className="btn btn-outline btn-sm" onClick={() => setPanelOpen((o) => !o)} aria-expanded={panelOpen}>
-            <i className="fa-solid fa-table-columns"></i> <span>{panelOpen ? dict.hide_side_panel : dict.show_side_panel}</span>
+            <span>{panelOpen ? dict.hide_side_panel : dict.show_side_panel}</span>
           </button>
           <button className="btn btn-outline btn-sm" onClick={locate}>
-            <i className="fa-solid fa-crosshairs"></i> <span>{dict.locate_me}</span>
+            <span>{dict.locate_me}</span>
           </button>
           <button className="btn btn-outline btn-sm" onClick={reset}>
-            <i className="fa-solid fa-rotate-left"></i> <span>{dict.reset_view}</span>
+            <span>{dict.reset_view}</span>
           </button>
         </div>
       </div>
@@ -168,7 +168,7 @@ export default function MapExplorer({ height = 580, focusId = null }: { height?:
         <div className="map-canvas-container">
           {!panelOpen && (
             <button className="floating-panel-toggle" onClick={() => setPanelOpen(true)}>
-              <i className="fa-solid fa-chevron-right"></i> <span>{dict.show_side_panel}</span>
+              <span>{dict.show_side_panel}</span>
             </button>
           )}
           <LeafletMap

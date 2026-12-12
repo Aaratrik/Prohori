@@ -40,7 +40,7 @@ export default function Checklist() {
           </div>
         </div>
         <button className="btn btn-outline" onClick={() => window.print()}>
-          <i className="fa-solid fa-print"></i> {dict.btn_print_plan}
+          {dict.btn_print_plan}
         </button>
       </div>
 
@@ -48,7 +48,7 @@ export default function Checklist() {
         {GROUPS.map((g) => (
           <div key={g.id} className="card">
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '1rem' }}>
-              <i className={`fa-solid ${g.icon}`} style={{ color: 'var(--secondary)', marginRight: 6 }}></i> {dict[g.key]}
+              {dict[g.key]}
             </h2>
             {items
               .filter((i) => i.category === g.id)
@@ -72,7 +72,7 @@ export default function Checklist() {
         ))}
       </div>
       <p className="no-print" style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: '1rem' }}>
-        <i className="fa-solid fa-floppy-disk"></i> {dict.planner_saved_note}
+        {dict.planner_saved_note}
       </p>
     </>
   );

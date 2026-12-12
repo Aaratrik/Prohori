@@ -3,12 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import type { Dictionary } from '@/app/[lang]/dictionaries';
 import type { Locale } from '@/lib/types';
 
 const PREFS_KEY = 'prohori_a11y';
 
-/** Official banner with 999 quick call, accessibility tools and language switch. */
-export default function TopBar({ lang, bannerText }: { lang: Locale; bannerText: string }) {
+/** Thin strip above the header: 999, accessibility settings and language. */
+export default function TopBar({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const pathname = usePathname();
   const [contrast, setContrast] = useState(false);
   const [largeText, setLargeText] = useState(false);
@@ -36,50 +37,31 @@ export default function TopBar({ lang, bannerText }: { lang: Locale; bannerText:
   }, [restored, contrast, largeText]);
 
   const switchTo = (target: Locale) => pathname.replace(/^\/(bn|en)(?=\/|$)/, `/${target}`);
+
   return (
-    <aside className="official-top-bar" aria-label="Official platform announcement">
-      <div className="official-top-bar-badge">
-        <span className="bd-flag" aria-hidden="true"></span>
-        <span>{bannerText}</span>
-      </div>
-      <div className="top-bar-actions">
-        <a href="tel:999" className="quick-call-pill">
-          <i className="fa-solid fa-phone"></i> 999 (24/7 Helpline)
+    <div className="top-bar">
+      <div className="container top-bar-inner">
+        <a href="tel:999" className="top-bar-call">
+          {dict.call_999}
+          <span className="long"> · {lang === 'bn' ? 'বিনামূল্যে, ২৪ ঘণ্টা' : 'free, 24 hours'}</span>
         </a>
-        <button
-          className="btn-icon-tool"
-          title="Toggle High Contrast"
-          aria-label="High Contrast Mode"
-          aria-pressed={contrast}
-          style={{ width: 28, height: 28, fontSize: 12 }}
-          onClick={() => setContrast((v) => !v)}
-        >
-          <i className="fa-solid fa-circle-half-stroke"></i>
-        </button>
-        <button
-          className="btn-icon-tool"
-          title="Increase Font Size"
-          aria-label="Toggle Font Size"
-          aria-pressed={largeText}
-          style={{ width: 28, height: 28, fontSize: 12 }}
-          onClick={() => setLargeText((v) => !v)}
-        >
-          <i className="fa-solid fa-text-height"></i>
-        </button>
-        <div className="lang-toggle-btn" role="group" aria-label="Language Selector">
-          {(['bn', 'en'] as const).map((l) => (
-            <Link
-              key={l}
-              href={switchTo(l)}
-              className={lang === l ? 'active' : undefined}
-              lang={l}
-              hrefLang={l}
-            >
-              <span className={lang === l ? 'active' : undefined}>{l === 'bn' ? 'বাংলা' : 'English'}</span>
-            </Link>
-          ))}
+        <div className="top-bar-tools">
+          <button className="tool-btn" aria-pressed={largeText} onClick={() => setLargeText((v) => !v)}>
+            {dict.a11y_text}
+          </button>
+          <button className="tool-btn" aria-pressed={contrast} onClick={() => setContrast((v) => !v)}>
+            {dict.a11y_contrast}
+          </button>
+          <span className="tool-sep" aria-hidden="true"></span>
+          <nav className="lang-switch" aria-label={dict.language}>
+            {(['bn', 'en'] as const).map((l) => (
+              <Link key={l} href={switchTo(l)} lang={l} hrefLang={l} aria-current={lang === l ? 'true' : undefined}>
+                {l === 'bn' ? 'বাংলা' : 'English'}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
-    </aside>
+    </div>
   );
 }

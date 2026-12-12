@@ -20,8 +20,7 @@ export default async function OfflinePage({ params }: PageProps<'/[lang]/offline
     <section className="page-section">
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-          <i className="fa-solid fa-wifi" style={{ fontSize: '2.5rem', color: 'var(--text-muted)' }}></i>
-        </div>
+                  </div>
         <PageHeader title={dict.offline_title} desc={dict.offline_desc} />
         <a href="tel:999" className="btn btn-emergency btn-lg" style={{ display: 'flex', justifyContent: 'center', maxWidth: 420, margin: '0 auto 2rem' }}>
           <i className="fa-solid fa-phone"></i> {dict.sos_call_999}
@@ -35,7 +34,7 @@ export default async function OfflinePage({ params }: PageProps<'/[lang]/offline
         <div className="chip-row">
           {saved.map((i) => (
             <Link key={i.key} href={`/${lang}${i.path}`} className="btn btn-outline btn-sm">
-              <i className={`fa-solid ${i.icon}`}></i> {dict[i.key]}
+              {dict[i.key]}
             </Link>
           ))}
         </div>

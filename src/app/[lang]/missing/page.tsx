@@ -10,7 +10,7 @@ export default async function MissingPage({ params }: PageProps<'/[lang]/missing
   return (
     <section className="page-section">
       <div className="container">
-        <PageHeader sub={dict.missing_section_sub} title={dict.missing_section_title} desc={dict.missing_section_desc} />
+        <PageHeader title={dict.missing_section_title} desc={dict.missing_section_desc} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '1.5rem' }}>
           {data.missingPersons.map((m) => (
             <article key={m.id} className="card" style={{ borderTop: '4px solid var(--warning)' }}>

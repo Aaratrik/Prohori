@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Noto_Sans_Bengali } from 'next/font/google';
+import { Noto_Sans_Bengali, Source_Sans_3 } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../globals.css';
@@ -14,7 +14,7 @@ import { SosProvider } from '@/components/sos/SosProvider';
 import TopBar from '@/components/TopBar';
 import { getDictionary, hasLocale, locales } from './dictionaries';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const sourceSans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source' });
 const notoBengali = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-noto-bengali' });
 
 export async function generateStaticParams() {
@@ -22,7 +22,7 @@ export async function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#102C3A',
+  themeColor: '#FFFFFF',
 };
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
@@ -57,16 +57,19 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${inter.variable} ${notoBengali.variable}`}>
+    <html lang={lang} className={`${sourceSans.variable} ${notoBengali.variable}`}>
       <body className={lang === 'bn' ? 'lang-bn' : 'lang-en'}>
         <I18nProvider lang={lang} dict={dict}>
           <ToastProvider>
             <SosProvider>
-              <TopBar lang={lang} bannerText={dict.official_disclaimer_banner} />
+              <a href="#mainContent" className="skip-link">
+                {dict.skip_to_content}
+              </a>
+              <TopBar lang={lang} dict={dict} />
               <Header lang={lang} dict={dict} />
               <OfflineBanner />
               <BottomNav lang={lang} dict={dict} />
-              <main id="mainContent" style={{ flex: 1 }}>
+              <main id="mainContent" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>
                 {children}
               </main>
               <Footer lang={lang} dict={dict} />

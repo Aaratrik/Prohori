@@ -9,7 +9,7 @@ export default async function ReportsPage({ params }: PageProps<'/[lang]/reports
   return (
     <section className="page-section">
       <div className="container" style={{ maxWidth: 900 }}>
-        <PageHeader sub={dict.report_section_sub} title={dict.report_section_title} desc={dict.report_section_desc} />
+        <PageHeader title={dict.report_section_title} desc={dict.report_section_desc} />
         <ReportsBoard />
       </div>
     </section>

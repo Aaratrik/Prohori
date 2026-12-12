@@ -14,19 +14,19 @@ export default async function BloodPage({ params }: PageProps<'/[lang]/blood'>) 
   return (
     <section className="page-section">
       <div className="container">
-        <PageHeader sub={dict.blood_section_sub} title={dict.blood_section_title} desc={dict.blood_section_desc} />
+        <PageHeader title={dict.blood_section_title} desc={dict.blood_section_desc} />
         {data.bloodBanks.map((b) => (
           <div key={b.id} className="card list-card">
             <div style={{ flex: '1 1 320px' }}>
               <div style={{ display: 'flex', gap: 6, marginBottom: 6 }}>
                 <span className="badge badge-emergency">
-                  <i className="fa-solid fa-droplet"></i> {dict.type_blood}
+                  {dict.type_blood}
                 </span>
                 {b.verified && <span className="badge badge-verified">{dict.verified_badge}</span>}
               </div>
               <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--primary)' }}>{pick(b, 'name', lang)}</h2>
               <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: '4px 0' }}>
-                <i className="fa-solid fa-location-dot"></i> {pick(b, 'address', lang)} — {division(b.division)}
+                {pick(b, 'address', lang)} — {division(b.division)}
               </p>
               <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
                 <strong>{dict.hours}:</strong> {b.hours}
@@ -38,7 +38,7 @@ export default async function BloodPage({ params }: PageProps<'/[lang]/blood'>) 
               </a>
               {b.mobile && (
                 <a href={`tel:${b.mobile}`} className="btn btn-outline btn-sm">
-                  <i className="fa-solid fa-mobile-screen"></i> {b.mobile}
+                  {b.mobile}
                 </a>
               )}
             </div>

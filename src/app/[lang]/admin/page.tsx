@@ -12,7 +12,7 @@ export default async function AdminPage({ params }: PageProps<'/[lang]/admin'>) 
   return (
     <section className="page-section">
       <div className="container">
-        <PageHeader sub={dict.admin_sub} title={dict.admin_title} />
+        <PageHeader title={dict.admin_title} />
         <AdminPanel />
       </div>
     </section>

@@ -40,7 +40,7 @@ export default function ReportForm({ onClose }: { onClose: () => void }) {
         <form onSubmit={submit}>
           <div className="modal-header">
             <h2 id="reportFormTitle" className="modal-title">
-              <i className="fa-solid fa-bullhorn"></i> {dict.btn_submit_report}
+              {dict.btn_submit_report}
             </h2>
             <button type="button" className="btn-icon-tool" onClick={onClose} aria-label={dict.close}>
               <i className="fa-solid fa-xmark"></i>
@@ -88,20 +88,20 @@ export default function ReportForm({ onClose }: { onClose: () => void }) {
               <textarea id="repDesc" name="description" className="form-control" rows={4} required maxLength={1000} placeholder={dict.report_placeholder_desc} />
             </div>
             <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: '1rem' }}>
-              <i className="fa-solid fa-camera"></i> {dict.report_photo_note}
+              {dict.report_photo_note}
             </p>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13 }}>
               <input type="checkbox" required style={{ marginTop: 3 }} />
               <span>{dict.report_field_consent}</span>
             </label>
             <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: '0.75rem' }}>
-              <i className="fa-solid fa-lock"></i> {dict.report_privacy_notice}
+              {dict.report_privacy_notice}
             </p>
           </div>
           <div className="modal-footer">
             <button type="button" className="btn btn-outline btn-sm" onClick={onClose}>{dict.cancel}</button>
             <button type="submit" className="btn btn-primary btn-sm">
-              <i className="fa-solid fa-paper-plane"></i> {dict.report_submit_action}
+              {dict.report_submit_action}
             </button>
           </div>
         </form>

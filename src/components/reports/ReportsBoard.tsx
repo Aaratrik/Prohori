@@ -19,8 +19,8 @@ export default function ReportsBoard() {
 
   return (
     <>
-      <button className="btn btn-emergency" style={{ marginBottom: '2rem' }} onClick={() => setFormOpen(true)}>
-        <i className="fa-solid fa-bullhorn"></i> {dict.btn_submit_report}
+      <button className="btn btn-primary" style={{ marginBottom: '2rem' }} onClick={() => setFormOpen(true)}>
+        {dict.btn_submit_report}
       </button>
 
       {mine.length > 0 && (

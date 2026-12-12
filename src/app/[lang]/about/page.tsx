@@ -46,7 +46,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about'>) 
   return (
     <section className="page-section">
       <div className="container" style={{ maxWidth: 900 }}>
-        <PageHeader sub={t.sub} title={dict.nav_about} desc={t.desc} />
+        <PageHeader title={dict.nav_about} desc={t.desc} />
         <div style={{ display: 'grid', gap: '2rem' }}>
           <div className="card">
             <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--primary)', marginBottom: '0.75rem' }}>{t.sourcesTitle}</h2>

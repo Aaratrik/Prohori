@@ -8,7 +8,6 @@ import { formatNumber } from '@/lib/data';
 import { store, useStore } from '@/lib/store';
 
 const RELATIONS = ['Parent', 'Sibling', 'Spouse', 'Guardian', 'Friend'] as const;
-const CHANNEL_ICON = { copy: 'fa-copy', whatsapp: 'fa-whatsapp fa-brands', sms: 'fa-comment-sms' } as const;
 
 /** Personal dashboard: account, trusted contacts, SOS history and privacy controls. */
 export default function Dashboard() {
@@ -20,10 +19,9 @@ export default function Dashboard() {
   if (!user) {
     return (
       <div className="card auth-card" style={{ textAlign: 'center' }}>
-        <i className="fa-solid fa-user-lock" style={{ fontSize: '2.5rem', color: 'var(--secondary)', marginBottom: '1rem' }}></i>
-        <p style={{ marginBottom: '1.25rem' }}>{dict.auth_required}</p>
+                <p style={{ marginBottom: '1.25rem' }}>{dict.auth_required}</p>
         <Link href={`/${lang}/login`} className="btn btn-primary">
-          <i className="fa-solid fa-right-to-bracket"></i> {dict.nav_signin}
+          {dict.nav_signin}
         </Link>
       </div>
     );
@@ -74,7 +72,7 @@ export default function Dashboard() {
         <div className="list-card-actions">
           {isStaff && (
             <Link href={`/${lang}/admin`} className="btn btn-secondary btn-sm">
-              <i className="fa-solid fa-shield-halved"></i> {dict.nav_admin}
+              {dict.nav_admin}
             </Link>
           )}
           <button
@@ -84,7 +82,7 @@ export default function Dashboard() {
               toast(dict.auth_signed_out, 'info');
             }}
           >
-            <i className="fa-solid fa-right-from-bracket"></i> {dict.auth_sign_out}
+            {dict.auth_sign_out}
           </button>
         </div>
       </div>
@@ -98,7 +96,7 @@ export default function Dashboard() {
           </div>
           {!adding && (
             <button className="btn btn-primary btn-sm" onClick={() => setAdding(true)}>
-              <i className="fa-solid fa-user-plus"></i> {dict.btn_add_contact}
+              {dict.btn_add_contact}
             </button>
           )}
         </div>
@@ -152,7 +150,7 @@ export default function Dashboard() {
               </div>
               <div className="list-card-actions">
                 <button className={`btn btn-sm ${c.enabled ? 'btn-accent' : 'btn-outline'}`} onClick={() => store.toggleContact(c.id)} aria-pressed={c.enabled}>
-                  <i className={`fa-solid ${c.enabled ? 'fa-bell' : 'fa-bell-slash'}`}></i> {c.enabled ? dict.contact_in_sos : dict.contact_not_in_sos}
+                  {c.enabled ? dict.contact_in_sos : dict.contact_not_in_sos}
                 </button>
                 <button
                   className="btn btn-outline btn-sm"
@@ -180,7 +178,7 @@ export default function Dashboard() {
           <ul style={{ listStyle: 'none', padding: 0 }}>
             {sosHistory.map((s) => (
               <li key={s.id} style={{ padding: '0.5rem 0', borderBottom: '1px solid var(--border)', fontSize: 14 }}>
-                <i className={`fa-solid ${CHANNEL_ICON[s.channel]}`} style={{ width: 20 }}></i>{' '}
+                {' '}
                 {formatNumber(new Date(s.timestamp).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB'), lang)} — {s.channel} (
                 {s.withLocation ? dict.sharing_with_location : dict.sharing_without_location})
               </li>
@@ -194,10 +192,10 @@ export default function Dashboard() {
         <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '1rem' }}>{dict.dash_privacy_settings}</h2>
         <div className="list-card-actions">
           <button className="btn btn-outline btn-sm" onClick={exportData}>
-            <i className="fa-solid fa-file-export"></i> {dict.btn_export_data}
+            {dict.btn_export_data}
           </button>
           <button className="btn btn-emergency btn-sm" onClick={deleteData}>
-            <i className="fa-solid fa-trash-can"></i> {dict.btn_delete_account}
+            {dict.btn_delete_account}
           </button>
         </div>
       </div>
