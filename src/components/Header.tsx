@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Dictionary } from '@/app/[lang]/dictionaries';
 import { DESKTOP_NAV, NAV_ITEMS } from '@/lib/nav';
@@ -6,13 +7,14 @@ import MobileMenu from './MobileMenu';
 import NavLink from './NavLink';
 import SosButton from './sos/SosButton';
 
-/** Simple shield outline used as the logo. */
-export function BrandMark({ size = 28 }: { size?: number }) {
+/** The PROHORI shield. A dark-ink version on white, the original colours in high contrast mode. */
+export function BrandMark({ height = 44 }: { height?: number }) {
+  const width = Math.round((height * 229) / 256);
   return (
-    <svg className="brand-mark" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 2.5 4.5 5.4v5.9c0 4.7 3.2 8.6 7.5 10.2 4.3-1.6 7.5-5.5 7.5-10.2V5.4L12 2.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M12 7.5v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
+    <span className="brand-mark" style={{ width, height }} aria-hidden="true">
+      <Image className="on-light" src="/brand/mark-light.png" alt="" width={width} height={height} priority />
+      <Image className="on-dark" src="/brand/mark-dark.png" alt="" width={width} height={height} />
+    </span>
   );
 }
 

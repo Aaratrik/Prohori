@@ -10,7 +10,7 @@ for (const lang of ['bn', 'en']) {
   for (const s of sections) pages.push(`/${lang}${s}`);
   for (const g of data.guides) pages.push(`/${lang}/guides/${g.id}`);
 }
-const assets = ['/manifest.webmanifest', '/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
+const assets = ['/manifest.webmanifest', '/icon.png', '/brand/mark-light.png', '/brand/logo-light.png', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 let commit = 'local';
 try {

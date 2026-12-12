@@ -50,7 +50,7 @@ the Java engine and the loose HTML pages.
 - [x] Incident reporting: report form, "Your reports" with status, public list shows only moderator-approved reports
 - [x] Preview sign-in (email only, no password, kept in this browser), Personal Dashboard (trusted contacts, SOS history, export / delete my data), Admin panel (stats, moderation in lifecycle order, publish / remove alerts, services table, activity log)
 - [x] High-contrast theme fixed; faint grey and badge colours darkened so every page passes WCAG AA contrast in both modes
-- Note: until Phase 3, all personal data (account, contacts, reports, checklist) lives only in the user's browser (`src/lib/store.ts`), and the admin check is browser-side only.
+- Note: in preview mode (no Supabase keys), all personal data lives only in the user's browser (`src/lib/store.ts`) and the admin check is browser-side only.
 
 ## Phase 2 — Installable + offline (PWA) ✅ done
 - [x] App manifest (`src/app/manifest.ts`), shield icons incl. maskable and Apple (`npm run icons` remakes them), theme colour, shortcuts
@@ -66,21 +66,30 @@ the Java engine and the loose HTML pages.
 - Test offline with `npm run build` then `npx next start -p 3001` (preview config `prohori-prod`); dev mode has no offline support
 - Still to check on a real phone once on HTTPS (Phase 4): install prompt, Lighthouse PWA check, airplane mode
 
-## Phase 3 — Real backend (Supabase)
-- [ ] Sign-up / login (email and phone OTP); roles: Citizen, Moderator, Admin
-- [ ] Tables: reports, alerts, trusted contacts, missing persons, blood donors, audit log
-- [ ] Row-level security: unverified reports visible only to their author and moderators
-- [ ] Admin moderation using the status lifecycle in `src/lib/domain.ts`
-- [ ] Alerts entered by admins with real issue/expiry times; hide expired alerts
-- [ ] Optional: push notifications for alerts in the user's district
+## Phase 3 — Real backend (Supabase) — built, waiting for a Supabase project
+- [x] Official logo: header, footer, app and tab icons (`npm run icons` remakes them from `public/brand/logo-original.jpg`); site accent changed from olive to the logo's green
+- [x] Database in `supabase/migrations/`: profiles with roles (Citizen, Moderator, Admin), trusted contacts, SOS history (no coordinates), checklist, reports, alerts, audit log
+- [x] Row-level security: personal data only for its owner; unpublished reports only for the author and staff; only staff move report status, and only in the order of `src/lib/domain.ts`; only admins publish alerts and change roles; audit log written by the database only
+- [x] `npm run test:db`: 25 tests of those rules in a local Postgres (PGlite), as guest, citizen, moderator and admin
+- [x] Sign-in with a 6-digit email code; first admin set by hand (see README)
+- [x] Reports saved to the database, at most 5 an hour per person, sign-in required; optional photo (shrunk, hidden location data removed, private until approved)
+- [x] Offline reports are sent when back online; contacts and checklist from before sign-in are copied to the account
+- [x] Admin: moderation, alerts with an expiry time (expired ones hidden from the public), People and roles, activity log from the database
+- [x] New alerts appear without reloading (live updates)
+- [x] "Delete my account" removes the account, personal data, unpublished reports and photos; published reports stay without a name
+- [x] Without keys the site still runs in preview mode (browser only)
+- [ ] Connect a real Supabase project and test sign-in, reports and roles there (needs the owner's project and keys)
+- Kept in the repo dataset for now (reviewed changes through git): services, blood banks, missing persons. Moving them to the database, with submission and moderation forms, is a later step.
+- Not done: phone sign-in by SMS (needs a paid SMS provider), push notifications (optional)
 
 ## Phase 4 — Launch
-- [ ] Deploy to Vercel (HTTPS is required for GPS and PWA)
+- [ ] Deploy to Vercel (HTTPS is required for GPS and PWA); add the Supabase keys there
+- [ ] Own email sender (SMTP) for sign-in codes
 - [ ] Re-verify every helpline number and source in the dataset against official sites
 - [ ] Accessibility + Bangla text check on a low-end Android phone
 - [ ] Keep the disclaimer everywhere: PROHORI is an aid, **always call 999 in an emergency**
 
 ## Notes
-- The sample alerts in the dataset are dated October 2026, so they are already past their expiry dates.
-  They still show for now; real alerts come from the backend in Phase 3.
+- The sample alerts and reports in the dataset show only in preview mode. With the backend, the site starts empty
+  and shows only alerts and reports entered through it.
 - Run locally: `npm install`, then `npm run dev` and open http://localhost:3000

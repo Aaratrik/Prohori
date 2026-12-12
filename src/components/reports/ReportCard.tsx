@@ -1,8 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useI18n } from '@/components/providers/I18nProvider';
 import { data, pick } from '@/lib/data';
-import type { Report } from '@/lib/store';
+import { getPhotoUrl, type Report } from '@/lib/store';
 import type { IncidentStatus } from '@/lib/types';
 
 export const REPORT_CATEGORIES = ['hazard', 'road_block', 'fire', 'flood', 'accident'] as const;
@@ -61,6 +62,7 @@ export default function ReportCard({ report: r }: { report: Report }) {
         {r.district && <>, {labels.district(r.district)}</>} &nbsp;•&nbsp; {r.timestamp}
       </p>
       <p style={{ fontSize: 14, lineHeight: 1.6 }}>{pick(r, 'description', lang)}</p>
+      {r.photo_path && <ReportPhoto path={r.photo_path} alt={dict.report_photo_alt} />}
       {r.queued && (
         <p style={{ fontSize: 12, color: 'var(--warning)', marginTop: 8, fontWeight: 600 }}>
           {dict.report_waiting_note}
@@ -73,4 +75,19 @@ export default function ReportCard({ report: r }: { report: Report }) {
       )}
     </article>
   );
+}
+
+/** The report's photo, through a temporary link (the photo store is private). */
+export function ReportPhoto({ path, alt }: { path: string; alt: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void getPhotoUrl(path).then((u) => live && setUrl(u));
+    return () => {
+      live = false;
+    };
+  }, [path]);
+  if (!url) return null;
+  // eslint-disable-next-line @next/next/no-img-element -- temporary signed link from storage, not a static image
+  return <img src={url} alt={alt} className="report-photo" loading="lazy" />;
 }

@@ -1,28 +1,25 @@
-// Makes the app icons (PNG) from the PROHORI shield. Run: node scripts/make-icons.mjs
+// Makes the app icons (PNG) from the logo's shield. Run after make-brand.mjs: node scripts/make-icons.mjs
 import sharp from 'sharp';
 
-// Same outline shield as the site logo (components/Header.tsx).
-const SHIELD = '<path d="M12 2.5 4.5 5.4v5.9c0 4.7 3.2 8.6 7.5 10.2 4.3-1.6 7.5-5.5 7.5-10.2V5.4L12 2.5Z" stroke-linejoin="round"/><path d="M12 7.5v9" stroke-linecap="round"/>';
+const SOURCE = 'scripts/assets/mark-source.png';
 
-/** White square with the olive shield; `scale` is how much of the square the shield fills. */
-function svg(size, scale, rounded) {
-  const s = (size * scale) / 24;
-  const offset = (size - 24 * s) / 2;
-  const r = rounded ? size * 0.22 : 0;
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <rect width="${size}" height="${size}" rx="${r}" fill="#FFFFFF"/>
-  <g transform="translate(${offset} ${offset}) scale(${s})"><g fill="none" stroke="#556B2F" stroke-width="1.8">${SHIELD}</g></g>
-</svg>`);
+/** The shield centred on white; `scale` is how much of the square's height it fills. */
+async function icon(size, scale) {
+  const mark = await sharp(SOURCE).resize({ height: Math.round(size * scale) }).toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: '#FFFFFF' } })
+    .composite([{ input: mark, gravity: 'center' }])
+    .png();
 }
 
 const jobs = [
-  ['public/icons/icon-192.png', 192, 0.7, true],
-  ['public/icons/icon-512.png', 512, 0.7, true],
+  ['public/icons/icon-192.png', 192, 0.78],
+  ['public/icons/icon-512.png', 512, 0.78],
   // Maskable: Android may crop to a circle, so keep the shield inside the middle 60%.
-  ['public/icons/icon-maskable-512.png', 512, 0.5, false],
-  ['public/icons/apple-touch-icon.png', 180, 0.65, false],
+  ['public/icons/icon-maskable-512.png', 512, 0.58],
+  ['public/icons/apple-touch-icon.png', 180, 0.72],
+  ['src/app/icon.png', 64, 0.92],
 ];
-for (const [file, size, scale, rounded] of jobs) {
-  await sharp(svg(size, scale, rounded)).png().toFile(file);
+for (const [file, size, scale] of jobs) {
+  await (await icon(size, scale)).toFile(file);
   console.log('wrote', file);
 }

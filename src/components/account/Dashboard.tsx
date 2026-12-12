@@ -50,10 +50,9 @@ export default function Dashboard() {
     toast(dict.export_done, 'success');
   };
 
-  const deleteData = () => {
-    if (!window.confirm(dict.delete_confirm)) return;
-    store.deleteMyData();
-    toast(dict.delete_done, 'info');
+  const deleteData = async () => {
+    if (!window.confirm(store.backendEnabled ? dict.delete_confirm_server : dict.delete_confirm)) return;
+    if (await store.deleteMyData()) toast(store.backendEnabled ? dict.delete_done_server : dict.delete_done, 'info');
   };
 
   const isStaff = user.role === 'Administrator' || user.role === 'Moderator';
@@ -77,8 +76,8 @@ export default function Dashboard() {
           )}
           <button
             className="btn btn-outline btn-sm"
-            onClick={() => {
-              store.signOut();
+            onClick={async () => {
+              await store.signOut();
               toast(dict.auth_signed_out, 'info');
             }}
           >

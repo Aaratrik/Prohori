@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Dictionary } from '@/app/[lang]/dictionaries';
 import { data, formatNumber, helplineShortName } from '@/lib/data';
@@ -23,7 +24,11 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
       <div className="container">
         <div className="footer-grid">
           <div className="footer-about">
-            <h2 className="footer-col-title">প্রহরী · PROHORI</h2>
+            <h2 className="sr-only">প্রহরী · PROHORI</h2>
+            <span className="brand-logo">
+              <Image className="on-light" src="/brand/logo-light.png" alt="প্রহরী: নিরাপদ মানুষ, নিরাপদ বাংলাদেশ" width={97} height={140} />
+              <Image className="on-dark" src="/brand/logo-dark.png" alt="" width={97} height={140} />
+            </span>
             <p style={{ marginBottom: '1rem' }}>{dict.footer_disclaimer}</p>
             <InstallButton />
           </div>

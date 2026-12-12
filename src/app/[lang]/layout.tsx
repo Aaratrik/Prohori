@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { I18nProvider } from '@/components/providers/I18nProvider';
 import OfflineBanner from '@/components/pwa/OfflineBanner';
+import SyncErrors from '@/components/SyncErrors';
 import ServiceWorker from '@/components/pwa/ServiceWorker';
 import { ToastProvider } from '@/components/providers/ToastProvider';
 import { SosProvider } from '@/components/sos/SosProvider';
@@ -74,6 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
               </main>
               <Footer lang={lang} dict={dict} />
               <ServiceWorker />
+              <SyncErrors />
             </SosProvider>
           </ToastProvider>
         </I18nProvider>

@@ -19,17 +19,26 @@ export default function ReportForm({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    store.submitReport({
+    const photo = f.get('photo');
+    setBusy(true);
+    const ok = await store.submitReport(
+      {
       category: String(f.get('category')),
       title_en: String(f.get('title')).trim(),
       description_en: String(f.get('description')).trim(),
       division,
       district: String(f.get('district')),
       location: String(f.get('location')).trim(),
-    });
+      },
+      photo instanceof File && photo.size > 0 ? photo : null,
+    );
+    setBusy(false);
+    if (!ok) return; // the error is shown by <SyncErrors>; the form stays open
     toast(navigator.onLine ? dict.report_submitted_toast : dict.report_saved_offline_toast, navigator.onLine ? 'success' : 'info');
     onClose();
   };
@@ -87,9 +96,13 @@ export default function ReportForm({ onClose }: { onClose: () => void }) {
               <label className="form-label" htmlFor="repDesc">{dict.report_field_desc}</label>
               <textarea id="repDesc" name="description" className="form-control" rows={4} required maxLength={1000} placeholder={dict.report_placeholder_desc} />
             </div>
-            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: '1rem' }}>
-              {dict.report_photo_note}
-            </p>
+            {store.backendEnabled && (
+              <div className="form-group">
+                <label className="form-label" htmlFor="repPhoto">{dict.report_field_photo}</label>
+                <input id="repPhoto" name="photo" type="file" accept="image/*" className="form-control" />
+                <p className="meta" style={{ marginTop: '0.3rem' }}>{dict.report_photo_note}</p>
+              </div>
+            )}
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13 }}>
               <input type="checkbox" required style={{ marginTop: 3 }} />
               <span>{dict.report_field_consent}</span>
@@ -100,8 +113,8 @@ export default function ReportForm({ onClose }: { onClose: () => void }) {
           </div>
           <div className="modal-footer">
             <button type="button" className="btn btn-outline btn-sm" onClick={onClose}>{dict.cancel}</button>
-            <button type="submit" className="btn btn-primary btn-sm">
-              {dict.report_submit_action}
+            <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>
+              {busy ? dict.report_sending : dict.report_submit_action}
             </button>
           </div>
         </form>
