@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import { Inter, Noto_Sans_Bengali } from 'next/font/google';
+import { notFound } from 'next/navigation';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import '../globals.css';
+import BottomNav from '@/components/BottomNav';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import TopBar from '@/components/TopBar';
+import { getDictionary, hasLocale, locales } from './dictionaries';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const notoBengali = Noto_Sans_Bengali({ subsets: ['bengali'], variable: '--font-noto-bengali' });
+
+export async function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params;
+  const isBn = lang === 'bn';
+  return {
+    title: {
+      default: isBn
+        ? 'প্রহরী (PROHORI) — বাংলাদেশ পাবলিক সেফটি প্ল্যাটফর্ম'
+        : 'PROHORI (প্রহরী) — Bangladesh Public Safety Platform',
+      template: isBn ? '%s | প্রহরী' : '%s | PROHORI',
+    },
+    description:
+      "PROHORI (প্রহরী) is Bangladesh's all-in-one public safety platform offering emergency contacts (999, 16163), interactive maps, disaster alerts, and preparedness tools.",
+    keywords: ['Prohori', 'প্রহরী', 'Bangladesh Emergency', '999 Bangladesh', 'Fire Service', 'Disaster Management', 'Cyclone Alert'],
+    openGraph: {
+      title: 'PROHORI (প্রহরী) — Bangladesh Public Safety Platform',
+      description:
+        'Making safety information, emergency resources, and disaster awareness accessible to people across all 64 districts of Bangladesh.',
+      type: 'website',
+    },
+    alternates: { languages: { bn: '/bn', en: '/en' } },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+
+  return (
+    <html lang={lang} className={`${inter.variable} ${notoBengali.variable}`}>
+      <body className={lang === 'bn' ? 'lang-bn' : 'lang-en'}>
+        <TopBar lang={lang} bannerText={dict.official_disclaimer_banner} />
+        <Header lang={lang} dict={dict} />
+        <BottomNav lang={lang} dict={dict} />
+        <main id="mainContent" style={{ flex: 1 }}>
+          {children}
+        </main>
+        <Footer lang={lang} dict={dict} />
+      </body>
+    </html>
+  );
+}

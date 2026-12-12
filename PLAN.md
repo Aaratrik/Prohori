@@ -1,93 +1,76 @@
 # PROHORI (প্রহরী) — Web App Plan
 
-The concept stays the same: a bilingual (বাংলা / English) public-safety platform for Bangladesh.
-Only the delivery changes: **one web app** that runs in any browser and can be installed on a phone
-like an app (PWA), instead of an Android app + Java engine + loose HTML pages.
+Same concept: a bilingual (বাংলা / English) public-safety platform for Bangladesh.
+New delivery: **one Next.js web app**, installable on phones (PWA), replacing the Android app,
+the Java engine and the loose HTML pages.
+
+## Stack
+
+| Part | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router) + TypeScript |
+| Language switching | Next.js built-in: `/bn/...` and `/en/...` routes, JSON dictionaries (`src/dictionaries/`) |
+| Styling | Legacy `prohori.css` as `src/app/globals.css` (split into components later) |
+| Icons / fonts | Font Awesome 6 (npm, self-hosted) · Inter + Noto Sans Bengali via `next/font` (self-hosted) |
+| Map | react-leaflet (Phase 1b) |
+| Offline / install | Serwist (Phase 2) |
+| Backend | Supabase: auth, Postgres, row-level security, storage (Phase 3) |
+| Hosting | Vercel (Phase 4) |
+
+## What was kept and what was dropped
+
+- **Kept and carried over:** all datasets (`src/data/prohori-data.json`), all 140 translations,
+  the stylesheet, the page structure and content of the legacy single-page site.
+- **Archived in `_archive/` (reference only, delete later):**
+  - `android/` — both Kotlin modules, Gradle files, `prohori.java`
+  - `legacy-spa/` — the old single-page site (`index.html`, `css/`, `js/`), used as the source for porting
+  - `legacy-pages/` — the older Phase-1 pages (`login.html`, `profile.html`, `contacts.html`, …)
 
 ---
 
-## 1. What we KEEP (the base of the web app)
+## Phase 1 — Move to Next.js
 
-The most complete version of PROHORI already exists as a single-page web app:
+### 1a. Foundation + Home + Emergency ✅ done
+- [x] git repository, snapshot of the original project
+- [x] Next.js + TypeScript project, legacy files archived
+- [x] Data, translations and Java domain rules ported (`src/lib/types.ts`, `src/lib/domain.ts`)
+  - service categories, incident status lifecycle (with allowed moves), alert severities, SOS message builder
+- [x] Layout: official top bar (999, high contrast, large text, বাংলা/English), header, mobile menu, bottom nav, footer
+- [x] Home: hero, national helplines, alerts, safety guides
+- [x] Emergency Center with tap-to-call cards
+- [x] "Coming soon" pages for the other sections, 404 for unknown addresses
+- [x] Fixes over the legacy site: phone layout overflow, unreadable outline buttons and language toggle,
+      accessibility settings now remembered
 
-| Keep | What it is |
-|---|---|
-| `Untitled-1.ini` → **rename to `index.html`** | The real homepage / SPA shell (76 KB). All views live here. |
-| `css/prohori.css` | Main stylesheet (1,576 lines). |
-| `js/app.js` | SPA navigation, search, accessibility (high contrast, large text), toasts. |
-| `js/data.js` | Divisions, districts, helplines, service points, guides. |
-| `js/i18n.js` | Bangla/English switching, Bangla digits. |
-| `js/db.js` | Data layer (currently `localStorage`) – contacts, reports, alerts, checklist, audit log. |
-| `js/map.js` | Leaflet map of Bangladesh with service markers and filters. |
-| `js/sos.js` | SOS: 5-second cancel countdown, GPS capture, siren, SMS/WhatsApp/copy message. |
-| `js/admin.js` | Admin panel: moderation queue, alert publishing, metrics, audit log. |
+### 1b. Remaining sections (next)
+- [ ] **SOS flow** — 5-second cancel countdown, GPS with consent, SMS / WhatsApp / copy message, siren (`legacy-spa/js/sos.js`)
+- [ ] **Map** + Find Services — react-leaflet, filters, division picker, "locate me" (`legacy-spa/js/map.js`)
+- [ ] Alerts page, Safety Guides page with full step-by-step guide view
+- [ ] Preparedness Planner (checklist), Blood Directory, Missing Persons, About
+- [ ] Incident reporting form (stored locally until Phase 3)
+- [ ] Login / Register screen, Personal Dashboard (trusted contacts), Admin panel (`legacy-spa/js/db.js`, `admin.js`)
+- [ ] Fix legacy high-contrast theme readability (light text on light boxes)
 
-Views already in the SPA (all kept):
-Home · Emergency Center · Map · Find Services · Alerts · Safety Guides · Incident Reports ·
-Family Preparedness Planner · Missing Persons · Blood Bank · Personal Dashboard · Admin · About.
+## Phase 2 — Installable + offline (PWA)
+- [ ] Web app manifest + প্রহরী icons ("Add to Home Screen")
+- [ ] Serwist service worker: offline cache for app shell, helplines, guides, data
+- [ ] Offline banner; queue reports made offline and send them when back online
 
-## 2. What we OMIT (delete or archive)
+## Phase 3 — Real backend (Supabase)
+- [ ] Sign-up / login (email and phone OTP); roles: Citizen, Moderator, Admin
+- [ ] Tables: reports, alerts, trusted contacts, missing persons, blood donors, audit log
+- [ ] Row-level security: unverified reports visible only to their author and moderators
+- [ ] Admin moderation using the status lifecycle in `src/lib/domain.ts`
+- [ ] Alerts entered by admins with real issue/expiry times; hide expired alerts
+- [ ] Optional: push notifications for alerts in the user's district
 
-| Omit | Why |
-|---|---|
-| `app/` (Kotlin/Compose Android app) | Replaced by the web app. Its screens (Login, Register, Home, Alerts, Emergency, Report, SOS) already exist as web views, except Login/Register (see §3). |
-| `prohori/` (second Android module, `.idea`, res, `Prohori.java` copy) | Duplicate Android module. |
-| `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `gradle/`, `.gradle/` | Android/Gradle build only. |
-| `prohori.java` | Java "core engine". Its rules (service categories, incident status lifecycle, alert severity, alert expiry) move into JS (`js/db.js`), then the file goes. |
-| Top-level `app.js`, `auth.js`, `contacts.js`, `style.css`, `login.html`, `profile.html`, `contacts.html` | Older "Phase 1–2" pages superseded by the SPA. Reuse the login form markup from `login.html` when building the login view, then delete. |
-| Empty `index.html` | Replaced by the renamed `Untitled-1.ini`. |
-| `.vscode/launch.json` (Android/Java launch) | Replace with a simple static-server config. |
+## Phase 4 — Launch
+- [ ] Deploy to Vercel (HTTPS is required for GPS and PWA)
+- [ ] Re-verify every helpline number and source in the dataset against official sites
+- [ ] Accessibility + Bangla text check on a low-end Android phone
+- [ ] Keep the disclaimer everywhere: PROHORI is an aid, **always call 999 in an emergency**
 
-Suggestion: move everything omitted into an `_archive/` folder first, delete later once the web app is confirmed working.
-
-## 3. What we have to DO
-
-### Phase 1 — Clean up & make it run (no new features)
-1. `git init` and a first commit so nothing is lost.
-2. Rename `Untitled-1.ini` → `index.html`; move omitted files to `_archive/`.
-3. **Fix the Leaflet `<script>` integrity hash** — the current value
-   (`sha256-20nQCchB9co0qIj8ZUr3C+E8E4994e/945148974=`) is invalid, so the browser will refuse to load
-   Leaflet and the map will not work. Use the official hash or drop the attribute.
-4. Port the Java domain rules into JS:
-   - Incident lifecycle: `DRAFT → SUBMITTED → UNDER_REVIEW → VERIFIED_PUBLISHED | REJECTED → RESOLVED`
-   - Alert severity levels and auto-expiry of alerts past `expiresAt`
-   - Service categories (Police, Fire & Rescue, Medical, Disaster Mgmt, Child Helpline, Women & Child, Blood Bank, Govt Info)
-5. Add a **Login / Register view** inside the SPA (there is `PROHORI_DB.login()` but no screen),
-   and hide Dashboard/Admin until signed in (Admin only for admin role).
-6. Run it on a local static server, click through every view in both languages, fix broken bits.
-
-### Phase 2 — Make it a real installable web app (PWA)
-Important for a safety app: it must work on a weak or no network during a disaster.
-1. `manifest.webmanifest` (name, প্রহরী icon, theme colour) → "Add to Home Screen".
-2. Service worker: cache the app shell, `data.js`, helplines and guides for **offline use**.
-3. Mobile polish: bottom nav, big tap targets, `tel:` links on every helpline (999, 16163, 109 …).
-4. Self-host the fonts/icons (Google Fonts, Font Awesome) or cache them, so offline still looks right.
-
-### Phase 3 — Real backend (replace `localStorage`)
-Right now accounts, reports and alerts live only in one browser – nobody else sees them and anyone can be "admin".
-1. Pick a backend (recommended: **Supabase** or **Firebase** – auth + database + hosting with no server to run).
-2. Real sign-up/login (email or phone OTP); roles: Citizen, Moderator, Admin.
-3. Move reports, alerts, contacts, missing-person posts, blood donors, audit log to the database,
-   keeping `js/db.js` as the single place that talks to it.
-4. Moderation: citizen reports stay private until a moderator verifies them.
-5. Optional later: push notifications for new disaster alerts in the user's district.
-
-### Phase 4 — Launch
-1. Host it (Netlify / Vercel / Firebase Hosting / Supabase + any static host) with HTTPS (required for GPS and PWA).
-2. Verify every helpline number and source link in `data.js` against official sources.
-3. Accessibility and Bangla text check on a real low-end Android phone.
-4. Keep the disclaimer: PROHORI is an aid, **always call 999 in an emergency**.
-
----
-
-## Suggested final folder layout
-```
-Prohori/
-├── index.html
-├── manifest.webmanifest
-├── sw.js
-├── css/prohori.css
-├── js/  app.js  data.js  db.js  i18n.js  map.js  sos.js  admin.js  auth.js(new view logic)
-├── assets/icons/
-└── _archive/   (old Android, Java, Phase-1 pages – delete when done)
-```
+## Notes
+- The sample alerts in the dataset are dated October 2026, so they are already past their expiry dates.
+  They still show for now; real alerts come from the backend in Phase 3.
+- Run locally: `npm install`, then `npm run dev` and open http://localhost:3000
